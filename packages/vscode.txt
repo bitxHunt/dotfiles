@@ -1,0 +1,12 @@
+beardedbear.beardedtheme
+catppuccin.catppuccin-vsc
+cweijan.dbclient-jdbc
+eamodio.gitlens
+esbenp.prettier-vscode
+hashicorp.terraform
+mhutchie.git-graph
+ms-azuretools.vscode-containers
+ms-azuretools.vscode-docker
+pkief.material-icon-theme
+prisma.prisma
+rangav.vscode-thunder-client

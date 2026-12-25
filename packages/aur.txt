@@ -1,0 +1,10 @@
+brave-bin
+bruno-bin
+cisco-secure-client
+hyprquery-git
+normcap
+qtspim
+upscayl-bin
+visual-studio-code-bin
+wlogout
+yay
