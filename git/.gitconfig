@@ -1,0 +1,6 @@
+[user]
+	name = Thiha Swan Htet
+[init]
+	defaultBranch = main
+[include]
+	path = ~/.gitconfig.local
