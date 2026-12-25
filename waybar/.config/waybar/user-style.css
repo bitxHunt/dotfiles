@@ -1,0 +1,22 @@
+/* User custom styles */
+
+/* Readability on any wallpaper (added 13 Oct 2026, backup: user-style.css.bak-contrast).
+   HyDE draws the pills 80% solid and the text 80% solid in a mid-tone colour, so a
+   bright wallpaper shows through and small grey text gets lost.
+   alpha(colour, 1.25) turns "80% solid" into fully solid. */
+#leaf, #leaf-inverse, #leaf-up, #leaf-down, #leaf-right, #leaf-left,
+#pill, #pill-right, #pill-left, #pill-down, #pill-up, #pill-in, #pill-out {
+    background-color: alpha(@main-bg, 1.25);
+    border-color: alpha(@main-bg, 1.25);
+}
+
+/* Text: use the wallpaper palette's own text colour (white on dark, near black on light). */
+.module,
+#workspaces button {
+    color: @wallbash_txt1;
+}
+
+tooltip {
+    background: alpha(@main-bg, 1.25);
+    color: @wallbash_txt1;
+}
