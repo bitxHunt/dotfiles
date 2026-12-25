@@ -1,0 +1,15 @@
+# backups and local-only files
+*.bak
+*.bak-*
+*.local
+local.zsh
+.env*
+
+# history files
+*_history
+*.history
+.viminfo
+.netrwhist
+
+# *.local also matches the .local folder, keep it
+!.local/
