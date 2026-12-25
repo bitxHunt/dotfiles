@@ -1,0 +1,105 @@
+" Load the hyde config
+let s:VIM_DIR = fnamemodify($MYVIMRC, ':h')
+execute 'source ' . s:VIM_DIR . '/hyde.vim'
+
+" Adding your custom colorschem
+"colorscheme zaibatsu "the only nice built-in colorscheme
+
+" ============================================================
+" Mirrored from NUS SOC CS2030S .vimrc (theme kept as HyDE's wallbash)
+" ============================================================
+
+" Make vim behave less like vi
+set nocompatible
+
+" Keep a backup copy of the file being edited
+set backup
+set backupdir=~/.backup
+
+" Indent behavior (on top of hyde's tabstop/shiftwidth=4)
+set autoindent
+set smartindent
+
+" Java uses 2-space indent (matches CS2030S/checkstyle style), everything else stays at 4
+autocmd FileType java setlocal tabstop=2 shiftwidth=2 softtabstop=2 expandtab
+
+" Auto-format Java on save with google-java-format (matches the Google-style
+" checkstyle.xml from SOC almost exactly, so most Syntastic checkstyle
+" warnings never even fire). :GoogleJavaFormat runs it manually too.
+let g:google_java_format_jar = expand('~/.config/vim/checkstyle/google-java-format.jar')
+" Only replaces the buffer if formatting succeeds. On a syntax error the
+" code is left untouched and the formatter's error is shown instead.
+function! GoogleJavaFormat()
+  let l:pos = getpos('.')
+  let l:out = systemlist('java -jar ' . shellescape(g:google_java_format_jar) . ' -', getline(1, '$'))
+  if v:shell_error
+    echohl ErrorMsg
+    echom 'google-java-format: ' . join(l:out, ' | ')
+    echohl None
+    return
+  endif
+  if l:out !=# getline(1, '$')
+    call setline(1, l:out)
+    if line('$') > len(l:out)
+      silent execute (len(l:out) + 1) . ',$delete _'
+    endif
+  endif
+  call setpos('.', l:pos)
+endfunction
+command! GoogleJavaFormat call GoogleJavaFormat()
+autocmd BufWritePre *.java call GoogleJavaFormat()
+
+" Long-line display
+set wrap
+set linebreak
+set ruler
+
+" Work around garbled characters in some terminals
+set t_RV=
+set t_u7=
+
+" Mouse support (SOC's vimrc enables this by default, despite the comment above it)
+set mouse+=a
+
+" ---- Plugins (vim-plug) ----
+call plug#begin('~/.config/vim/plugged')
+Plug 'vim-syntastic/syntastic'
+call plug#end()
+
+" Syntastic (linting on open/save)
+set statusline+=%#warningmsg#
+set statusline+=%{SyntasticStatuslineFlag()}
+set statusline+=%*
+let g:syntastic_always_populate_loc_list = 1
+let g:syntastic_auto_loc_list = 1
+let g:syntastic_check_on_open = 1
+let g:syntastic_check_on_wq = 0
+
+let g:syntastic_c_checkers = ['clang_tidy', 'clang_check']
+let g:syntastic_clang_tidy_config_file = 'compile_flags.txt'
+let g:syntastic_clang_check_config_file = 'compile_flags.txt'
+let g:syntastic_c_compiler = 'clang'
+let g:syntastic_c_config_file = 'compile_flags.txt'
+
+let g:syntastic_java_checkers = ['javac', 'checkstyle']
+" scp these from the SOC server (/opt/course/cs2030s/bin/checkstyle.jar and .xml)
+" into ~/.config/vim/checkstyle/ to make Java checkstyle linting work locally
+let g:syntastic_java_checkstyle_classpath = expand('~/.config/vim/checkstyle/checkstyle.jar')
+let g:syntastic_java_checkstyle_conf_file = expand('~/.config/vim/checkstyle/checkstyle.xml')
+let g:syntastic_java_javac_options = "-Xlint:rawtypes -Xlint:unchecked"
+
+let g:syntastic_sh_checkers = ['shellcheck']
+let g:syntastic_sh_shellcheck_args = "-x"
+
+let g:syntastic_loc_list_height = 4
+
+" Java boilerplate abbreviations
+abbr psvm public static void main(String[] args){<CR>}<esc>O
+abbr sout System.out.println("");<esc>2hi
+abbr sop System.out.print("");<esc>2hi
+
+" remaps
+"inoremap <C-c> <Esc>
+"nnoremap <leader>ff :w<CR>
+"nnoremap ; :
+"vnoremap ; :
